@@ -1,0 +1,92 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* MAIN CARD */
+.container {
+  width: 90%;
+  max-width: 380px;
+}
+
+.weather_container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2rem;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* TEMPERATURE */
+.temperature p {
+  font-size: 4.5rem;
+  font-weight: 700;
+}
+
+/* LOCATION + TIME */
+.time_location p:first-child {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.time_location p:last-child {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-top: 0.3rem;
+}
+
+/* CONDITION */
+.condition {
+  margin-top: 1rem;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+}
+
+/* SEARCH AREA */
+nav {
+  margin-top: 1.5rem;
+}
+
+nav form {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.search_area {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+}
+
+nav form button {
+  padding: 0.7rem 1.2rem;
+  border-radius: 25px;
+  border: none;
+  background: #ffdd57;
+  color: #333;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav form button:hover {
+  background: #ffd000;
+  transform: scale(1.05);
+}
