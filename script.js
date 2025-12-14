@@ -10,17 +10,23 @@ let target = "Mumbai";
 form.addEventListener("submit", searchforlocation);
 
 const fetchResults = async (targetLocation) => {
-  let url = `http://api.weatherapi.com/v1/current.json?key=55f5080eb74e42aeb37134211251412&q=${targetLocation}&aqi=no`;
+  let url = `https://api.weatherapi.com/v1/current.json?key=55f5080eb74e42aeb37134211251412&q=${targetLocation}&aqi=no`;
 
-  const res = await fetch(url);
-  const data = await res.json();
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("City not found");
 
-  let locationName = data.location.name;
-  let time = data.location.localtime;
-  let temperature = data.current.temp_c;
-  let condition = data.current.condition.text;
+    const data = await res.json();
 
-  updateDetails(temperature, locationName, time, condition);
+    let locationName = data.location.name;
+    let time = data.location.localtime;
+    let temperature = data.current.temp_c;
+    let condition = data.current.condition.text;
+
+    updateDetails(temperature, locationName, time, condition);
+  } catch (error) {
+    alert(error.message);
+  }
 };
 
 function updateDetails(temperature, locationName, time, condition) {
@@ -37,8 +43,11 @@ function updateDetails(temperature, locationName, time, condition) {
 
 function searchforlocation(e) {
   e.preventDefault();
-  target = searchField.value;
-  fetchResults(target);
+  target = searchField.value.trim();
+  if (target) {
+    fetchResults(target);
+    searchField.value = "";
+  }
 }
 
 fetchResults(target);
